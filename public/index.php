@@ -1,6 +1,6 @@
 <?php
 require dirname(__DIR__).'/src/bootstrap.php';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 $states = ['todo'=>'Chưa làm','doing'=>'Đang làm','done'=>'Hoàn thành'];
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -53,7 +53,7 @@ function csrf(): void { echo '<input type="hidden" name="csrf" value="'.e($_SESS
 ?>
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Công việc nhóm</title><link rel="stylesheet" href="assets/style.css"></head><body><main>
-<header><div><small>BÀI LAB PHP VÀ MYSQL</small><h1>Công việc nhóm</h1><p>Project xây dựng website giới thiệu khoa</p></div><span>Phiên bản <?=e(APP_VERSION)?></span></header>
+<header><div><small>BÀI LAB PHP VÀ MYSQL</small><h1>Công việc nhóm</h1><p>Project xây dựng website giới thiệu khoa CNTT</p></div><span>Phiên bản <?=e(APP_VERSION)?></span></header>
 <p class="notice">Bản thực hành dùng chung, chưa có đăng nhập. Chỉ dùng dữ liệu giả và giới hạn truy cập theo IP.</p>
 <?php if ($error): ?><p class="error" role="alert"><?=e($error)?></p><?php endif ?>
 <?php if (isset($_SESSION['message'])): ?><p class="success"><?=e($_SESSION['message'])?></p><?php unset($_SESSION['message']); endif ?>
